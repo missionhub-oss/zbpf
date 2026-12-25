@@ -14,22 +14,12 @@ External Zephyr Module · Static-by-Default · ARM64 · RISC-V · Native Sim</p>
 </p>
 
 <p>
-  <a href="#highlights">Highlights</a> ·
   <a href="#conformance">Conformance</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#quick-start">Quick Start</a>
 </p>
 
 </div>
-
----
-
-## Highlights
-
-- **RFC 9669 (`v1`–`v4`) Engine**: Byte-by-byte `bpfel` decoder and pure C interpreter covering `ALU`/`ALU64`, `SDIV`/`SMOD`, `MOVSX`, `END`/`BSWAP`, `JMP`/`JMP32`/`JA32`, `LDX`/`MEMSX`, `ST`/`STX`, 32/64-bit `ATOMIC`, `LD_IMM64`, local `CALL`, and helper `CALL`.
-- **Device-Side Static Verifier**: Opcode whitelist, bounded-loop convergence with exit reachability, per-depth local frame isolation, read-only `ctx`/`R10` (with optional `CONFIG_ZBPF_ALLOW_CTX_RW`), and runtime instruction budgets.
-- **Static-by-Default Memory**: Uses compile-time pools and `k_mem_slab` (`CONFIG_ZBPF_ALLOC_STATIC=y`) by default, with optional private `k_heap` allocation (`CONFIG_ZBPF_ALLOC_DYNAMIC=y`).
-- **Out-of-Tree Zephyr Module**: Freestanding `zephyr/module.yml` module with Clang `bpfel` build integration, `CONFIG_TRACING_USER` hooks, Array maps, and interactive `zbpf` Shell commands.
 
 ## Conformance
 
