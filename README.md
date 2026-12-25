@@ -35,13 +35,11 @@ External Zephyr Module · Static-by-Default · ARM64 · RISC-V · Native Sim</p>
 
 Evaluated against upstream [`Alan-Jowett/bpf_conformance`](https://github.com/Alan-Jowett/bpf_conformance) (`698e3795`) inside Zephyr via `twister`:
 
-| Suite | Scope | `qemu_cortex_a53` | `qemu_riscv64` | `qemu_riscv32` |
-| :--- | :--- | :---: | :---: | :---: |
-| `tests/conformance` | Upstream positive corpus (313 `.data`) | **311 / 313** PASS | **311 / 313** PASS | **311 / 313** PASS |
-| `tests/conformance` | Upstream negative corpus (60 `.data`) | **60 / 60** PASS | **60 / 60** PASS | **60 / 60** PASS |
-| `tests/unit` | Verifier, ISA v4, lifecycle, memory | **13 / 13** PASS | **13 / 13** PASS | **13 / 13** PASS |
-| `samples/shell_demo` | Clang eBPF, Shell load/run, tracing | **PASS** | **PASS** | **PASS** |
-| `benchmarks/zbpf_bench` | 6 workloads vs native C baseline | **6 / 6** PASS | **6 / 6** PASS | **6 / 6** PASS |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/conformance-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/conformance-light.png" />
+  <img alt="zBPF Twister Verification Pass Rate" src="assets/conformance-light.png" width="100%" />
+</picture>
 
 <sub>Excluded positive cases: `callx.data` (optional `0x8d` indirect call) and `stack.data` (variable frame-pointer offset rejected by strict frame tracking). `native_sim` and `native_sim/native/64` are also configured for Linux hosts.</sub>
 
@@ -49,14 +47,11 @@ Evaluated against upstream [`Alan-Jowett/bpf_conformance`](https://github.com/Al
 
 Measured with `benchmarks/zbpf_bench` (`clang --target=bpfel -O2 -mcpu=v4`, `warmup=64`, `iters=5000`, interpreter vs `-O2` native C; all outputs verified bit-identical):
 
-| Workload | Insns | `qemu_cortex_a53` (zBPF / Native) | `qemu_riscv64` (zBPF / Native) | `qemu_riscv32` (zBPF / Native) |
-| :--- | ---: | ---: | ---: | ---: |
-| `fletcher32` | 1,936 | 1,761.8 / 10.6 µs (`165.58x`) | 7,640.6 / 67.3 µs (`113.59x`) | 7,699.6 / 67.7 µs (`113.70x`) |
-| `fletcher16` | 2,322 | 2,076.9 / 20.9 µs (`99.46x`) | 9,024.0 / 83.4 µs (`108.21x`) | 9,148.6 / 84.0 µs (`108.86x`) |
-| `pkt_filter` | 52 | 69.1 / 1.0 µs (`70.76x`) | 283.5 / 5.6 µs (`50.90x`) | 290.2 / 5.9 µs (`49.25x`) |
-| `sensor_ewma` | 485 | 448.5 / 3.3 µs (`136.72x`) | 1,956.3 / 24.6 µs (`79.38x`) | 1,948.8 / 25.7 µs (`75.92x`) |
-| `fnv1a64` | 453 | 424.6 / 5.5 µs (`77.37x`) | 1,811.3 / 22.1 µs (`82.03x`) | 1,897.7 / 42.9 µs (`44.25x`) |
-| `map_stats` | 20 | 36.0 / 2.5 µs (`14.26x`) | 140.1 / 10.7 µs (`13.11x`) | 141.3 / 17.5 µs (`8.08x`) |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks-dark.png" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/benchmarks-light.png" />
+  <img alt="zBPF Interpreter vs Native C Overhead" src="assets/benchmarks-light.png" width="100%" />
+</picture>
 
 ## Quick Start
 
